@@ -185,6 +185,15 @@
   .feat.support { background: transparent; border-left-width: 1px; }
   .store-note { font-size: 0.8rem; color: rgba(255,255,255,0.55); margin: 0 0 14px; }
 
+  /* ── Apple Watch ── */
+  .watch { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
+  .watch img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+  .watch ul { margin: 0 0 20px; padding: 0; list-style: none; color: var(--dim); }
+  .watch li { padding: 10px 0; border-top: 1px solid var(--line); }
+  .watch li b { color: var(--text); }
+  .watch .fineprint { font-size: 0.82rem; color: rgba(255,255,255,0.55); margin: 0; }
+  @media (max-width: 800px) { .watch { grid-template-columns: 1fr; gap: 24px; } }
+
   /* ── Screens ── */
   .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .shots figure { margin: 0; text-align: center; }
@@ -305,7 +314,7 @@
   "@type": "SoftwareApplication",
   "name": "swithAI",
   "applicationCategory": "HealthApplication",
-  "operatingSystem": "iOS, Android",
+  "operatingSystem": "iOS, watchOS, Android",
   "description": "An AI-powered fitness and wellness app that brings training, nutrition, cardio and activities, and mind and wellness tracking into one app, with goal-based coaching.",
   "url": "https://getswith.com",
   "downloadUrl": [
@@ -464,6 +473,25 @@
     </div>
   </section>
 
+  <!-- 3a · Apple Watch: the live workout screen shipped in App Store 1.0.60.
+       The numbers in the picture are samples. -->
+  <section id="apple-watch">
+    <div class="wrap watch">
+      <div>
+        <p class="kicker">Now on Apple Watch</p>
+        <h2>Log your sets from your wrist.</h2>
+        <p class="sub">Tap Start Workout on your iPhone and your watch follows along.</p>
+        <ul>
+          <li><b>See where you are.</b> Your workout time, exercise, set, reps and weight.</li>
+          <li><b>Tap Log Set and keep going.</b> It works with your iPhone locked. Those sets save when you open swithAI again.</li>
+          <li><b>Live heart rate.</b> During workouts, and on runs, walks, hikes and rides you record.</li>
+        </ul>
+        <p class="fineprint">The watch app comes with swithAI for iPhone and needs watchOS 10 or later. Sample numbers shown.</p>
+      </div>
+      <img src="/assets/apple-watch.jpg" width="1140" height="1080" loading="lazy" alt="swithAI on an iPhone showing the Lat Pulldown exercise, beside an Apple Watch showing a workout time of 24:26, a heart rate of 128, Lat Pulldown, set 2 of 3, 12 reps at 100 pounds, and a Log Set button">
+    </div>
+  </section>
+
   <!-- 3b · Training at home: one real bodyweight day from the app. -->
   <section id="home-training">
     <div class="wrap">
@@ -605,6 +633,10 @@
       <details>
         <summary>Which phones does it work on?</summary>
         <p>iPhone, from the App Store, and Android, from Google Play.</p>
+      </details>
+      <details>
+        <summary>Does it work with Apple Watch?</summary>
+        <p>Yes. The watch app comes with swithAI for iPhone. During a workout you start on your iPhone, it shows your time, current set and live heart rate, and you can log sets from your wrist. It needs watchOS 10 or later. There is no watch app for Android.</p>
       </details>
       <details>
         <summary>How much does it cost?</summary>

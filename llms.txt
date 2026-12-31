@@ -12,6 +12,7 @@ swithAI is built and published by Jason Abbamonte LLC.
 ## What it covers
 
 - Training: log workouts from an exercise library and track sets and progress
+- Apple Watch (with the iPhone app): workout timer, current set, live heart rate, and logging sets from the wrist
 - Nutrition: log food and track calories and macronutrients against daily targets
 - Cardio & Activities: track cardio and daily activity
 - Mind & Wellness: track mood, sleep, breathing and recovery practices
