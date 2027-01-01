@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch from MyFitnessPal, Hevy, Strong, or Fitbod to swithAI</title>
+<meta name="description" content="Import MyFitnessPal nutrition totals and workouts from Hevy, Strong, or Fitbod into swithAI. Track food and training together, with a 7-day free trial.">
+<link rel="canonical" href="https://getswith.com/switch.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<meta name="theme-color" content="#08090c">
+
+<!-- Link previews -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="swithAI">
+<meta property="og:title" content="Switch from MyFitnessPal, Hevy, Strong, or Fitbod to swithAI">
+<meta property="og:description" content="Import MyFitnessPal nutrition totals and workouts from Hevy, Strong, or Fitbod into swithAI. Track food and training together, with a 7-day free trial.">
+<meta property="og:url" content="https://getswith.com/switch.html">
+<meta property="og:image" content="https://getswith.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Switch from MyFitnessPal, Hevy, Strong, or Fitbod to swithAI">
+<meta name="twitter:description" content="Import MyFitnessPal nutrition totals and workouts from Hevy, Strong, or Fitbod into swithAI. Track food and training together, with a 7-day free trial.">
+<meta name="twitter:image" content="https://getswith.com/assets/og.png">
+
+<style>
+  :root {
+    --bg: #08090c;
+    --panel: #14161b;
+    --panel-2: #1a1d23;
+    --line: rgba(255,255,255,0.09);
+    --line-strong: rgba(255,255,255,0.22);
+    --text: #ffffff;
+    --dim: rgba(255,255,255,0.62);
+    --faint: rgba(255,255,255,0.40);
+    --gold: #D6B36A;
+    --green: #22C55E;
+    --terra: #E8785F;
+    --azure: #60a5fa;
+    --violet: #a78bfa;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--azure); }
+  a:hover { color: #93c5fd; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .skip {
+    position: absolute; left: -999px; top: 8px; z-index: 100;
+    background: var(--gold); color: #111; padding: 8px 14px; border-radius: 8px; font-weight: 600;
+  }
+  .skip:focus { left: 12px; }
+
+  /* ── Header ── */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(8,9,12,0.86);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; }
+  .logo img { width: 30px; height: 30px; border-radius: 8px; }
+  .site-nav { display: flex; gap: 22px; }
+  .site-nav a { color: var(--dim); text-decoration: none; font-size: 0.9rem; }
+  .site-nav a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--gold); color: #111; text-decoration: none;
+    border-radius: 999px; padding: 10px 20px; font-size: 0.9rem; font-weight: 700;
+    transition: filter 0.15s ease;
+  }
+  .btn:hover { color: #111; filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
+  .btn.ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.4); }
+  .btn.small { padding: 8px 16px; font-size: 0.85rem; }
+
+  /* ── Article ── */
+  .article { max-width: 760px; padding-top: 56px; padding-bottom: 56px; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); letter-spacing: -0.025em; line-height: 1.12; margin: 0 0 16px; }
+  h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin: 44px 0 10px; line-height: 1.25; }
+  p { color: var(--dim); margin: 0 0 14px; }
+  h1 + p { font-size: 1.1rem; }
+  .article ul, .article ol { margin: 0 0 16px; padding-left: 22px; color: var(--dim); }
+  .article li { margin-bottom: 8px; }
+  .article strong { color: var(--text); }
+  .table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; color: var(--dim); }
+  th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  thead th { border-top: 0; color: var(--text); }
+  td:first-child { color: var(--text); font-weight: 600; }
+
+  /* ── FAQ ── */
+  .faq details { border-top: 1px solid var(--line); padding: 4px 0; }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; padding: 12px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--faint); font-size: 1.2rem; flex-shrink: 0; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq p { margin: 0 0 14px; font-size: 0.95rem; }
+
+  /* ── Footer ── */
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 0.85rem; color: var(--faint); }
+  footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  footer nav a, footer .row a { color: var(--dim); text-decoration: none; }
+  footer nav a:hover, footer .row a:hover { color: var(--text); }
+  footer .copy { margin: 16px 0 0; }
+
+  @media (max-width: 640px) {
+    .site-nav { display: none; }
+    .article { padding-top: 40px; padding-bottom: 44px; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 10px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I import both nutrition and workouts into swithAI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. From MyFitnessPal, swithAI imports nutrition totals per meal, not individual foods. swithAI imports workouts from Hevy, Strong, and Fitbod."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is importing included in both swithAI plans?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Importing works on both swithAI and swithAI Plus, including during the 7-day free trial. New users must start the trial first, because the \"Explore the app first\" mode cannot save data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I import from Strava or other fitness apps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "swithAI imports files from MyFitnessPal, Hevy, Strong, and Fitbod, and from swithAI's own CSV template. It cannot import Strava history and does not connect directly to Strava."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if something is missing after I import?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Training page lists only the latest 20 workouts. Older workouts are saved but are not listed there. If other data seems to be missing, email support@getswith.com with a description of the problem, your device, and a screenshot if that helps. Please do not send passwords."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to cancel my previous subscription separately?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check your previous app or app store account and cancel any subscription you no longer want there. Before you cancel or delete your old account, confirm that your history appears in swithAI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which phones does swithAI work on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "swithAI is available on iPhone from the App Store and on Android from Google Play. The iPhone app also comes with an Apple Watch app, which requires watchOS 10 or later."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="swithAI home">
+      <img src="/assets/icon-512.png" alt="" width="30" height="30">
+      swithAI
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/support.html">Support</a>
+    </nav>
+    <a class="btn small" href="/#download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap article">
+    <h1>Switch from MyFitnessPal, Hevy, Strong, or Fitbod to swithAI: import your history</h1>
+    <p>swithAI imports nutrition totals for each meal from MyFitnessPal and workout history from Hevy, Strong, and Fitbod. It brings training, nutrition, cardio and activities, mind and wellness, and progress together in one app.</p>
+
+    <h2>Which fitness app can import my MyFitnessPal and Hevy history?</h2>
+    <p>swithAI can import files from both apps, as well as from Strong and Fitbod. You can also import data using swithAI's own CSV template. Not every type of data comes over, so check the details below before you delete your previous account.</p>
+    <p>Importing is available on both swithAI and swithAI Plus, including during the 7-day free trial. New users need to start the trial before importing. The "Explore the app first" mode cannot save data.</p>
+
+    <h2>What data comes over when I import?</h2>
+    <p><strong>From MyFitnessPal:</strong> calories, protein, carbs, and fat for each meal on each day, plus fiber, sugar, and sodium if they are in the file. Each meal becomes one total entry, such as "MyFitnessPal · Lunch". Individual foods, custom foods, recipes, weight, and exercise do not come over.</p>
+    <p><strong>From Hevy:</strong> workout dates and durations, exercises, sets, reps, weight, timed sets, and RPE. Routines, workout names, notes, warm-up sets, and body measurements do not come over.</p>
+    <p>swithAI sets no date limit and imports the supported data in whatever date range your file contains. The Training page lists only the latest 20 workouts; older imported workouts are saved but are not listed on that page. If you import the same file again, swithAI skips duplicates.</p>
+
+    <h2>How do I import my MyFitnessPal history into swithAI?</h2>
+    <ol>
+    <li>In MyFitnessPal on iPhone, go to <strong>More &gt; Nutrition &gt; Export</strong>, set the date range, then tap <strong>Export My Information</strong>. This requires a paid MyFitnessPal plan.</li>
+    <li>Open the zip file MyFitnessPal emails you and unzip it.</li>
+    <li>In swithAI, go to <strong>Settings &gt; Data &amp; Privacy &gt; Import &amp; Export Data</strong>.</li>
+    <li>Tap <strong>Import Training History</strong>, which handles both nutrition and workouts, and choose the <strong>Nutrition Summary</strong> file.</li>
+    <li>Check the preview, then tap <strong>Import</strong>.</li>
+    </ol>
+    <p>Before you delete your MyFitnessPal account, check that your imported data is in swithAI.</p>
+
+    <h2>How do I import my Hevy workout history into swithAI?</h2>
+    <ol>
+    <li>In Hevy, go to <strong>Profile &gt; Settings &gt; Export &amp; Import Data &gt; Export Data &gt; Export Workouts</strong> and save the CSV file.</li>
+    <li>In swithAI, go to <strong>Settings &gt; Data &amp; Privacy &gt; Import &amp; Export Data</strong>.</li>
+    <li>Tap <strong>Import Training History</strong> and choose the CSV file.</li>
+    <li>Check the preview, then tap <strong>Import</strong>.</li>
+    </ol>
+    <p>Before you delete your Hevy account, check that your imported workouts are in swithAI.</p>
+
+    <h2>How do I import my Strong or Fitbod workouts into swithAI?</h2>
+    <p><strong>Strong:</strong> Export a CSV from the app. According to <a href="https://help.strongapp.io/article/235-export-workout-data" target="_blank" rel="noopener">Strong's help center</a>, open Settings and select <strong>Export Strong Data</strong> on iOS, or open Settings and select <strong>Export Data</strong> on Android.</p>
+    <p><strong>Fitbod:</strong> Export a CSV from the Fitbod app and save it.</p>
+    <p>For either app, open <strong>Settings &gt; Data &amp; Privacy &gt; Import &amp; Export Data</strong> in swithAI, tap <strong>Import Training History</strong>, and choose the CSV file. Check the preview, then tap <strong>Import</strong>.</p>
+
+    <h2>Is swithAI a good MyFitnessPal alternative?</h2>
+    <p>It depends on what you need. swithAI may suit you if you want to track food and workouts together and bring over your MyFitnessPal nutrition totals or your workouts from Hevy, Strong, or Fitbod. In swithAI you can:</p>
+    <ul>
+    <li>Log workouts, including exercises, sets, reps, weight, and how hard it felt.</li>
+    <li>Search a food database, enter meals, and track macros and hydration.</li>
+    <li>Log by text or photo.</li>
+    <li>Track steps, cardio sessions, and daily activity.</li>
+    <li>Track breathing sessions, stretching and mobility, mood, and sleep.</li>
+    <li>See weekly trends and suggestions based on what you have logged.</li>
+    </ul>
+    <p>On iPhone, swithAI reads Apple Health, and on Android it reads Health Connect. It reads only the data types you allow and never writes anything back. With the iPhone app, the Apple Watch app lets you see your current set and live heart rate and log sets from your wrist.</p>
+    <p>If you need a free plan, swithAI is not the right fit: it has a 7-day free trial but no free tier. MyFitnessPal, Hevy, and Cronometer each list a free plan.</p>
+
+    <h2>How much does swithAI cost compared with MyFitnessPal and other alternatives?</h2>
+    <p>swithAI costs $2.99 per month, and swithAI Plus costs $4.99 per month. Both start with a 7-day free trial, one per person across both plans.</p>
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">App</th>
+    <th scope="col">Listed price</th>
+    <th scope="col">Source</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>swithAI</td>
+    <td>$2.99/month; swithAI Plus: $4.99/month. Both start with a 7-day free trial. No free tier.</td>
+    <td><a href="/#pricing">swithAI pricing</a></td>
+    </tr>
+    <tr>
+    <td>MyFitnessPal</td>
+    <td>Free plan; Premium: $19.99/month or $79.99/year, plus applicable taxes</td>
+    <td><a href="https://www.myfitnesspal.com/premium" target="_blank" rel="noopener">MyFitnessPal Premium</a></td>
+    </tr>
+    <tr>
+    <td>Hevy</td>
+    <td>Free plan; PRO: $2.99/month, $23.99/year, or $74.99 lifetime</td>
+    <td><a href="https://hevy.com/pricing" target="_blank" rel="noopener">Hevy pricing</a></td>
+    </tr>
+    <tr>
+    <td>Cronometer</td>
+    <td>Basic: $0; Gold: $10.99/month billed monthly, or $59.99/year ($4.99/month when billed annually)</td>
+    <td><a href="https://cronometer.com/gold/index.html" target="_blank" rel="noopener">Cronometer Gold</a></td>
+    </tr>
+    <tr>
+    <td>MacroFactor</td>
+    <td>Nutrition or Workouts: $11.99/month, $47.99/half year, or $71.99/year; bundle of both apps: $89.99/year</td>
+    <td><a href="https://help.macrofactorapp.com/en/articles/393-how-macrofactor-subscriptions-and-bundles-work" target="_blank" rel="noopener">MacroFactor subscriptions</a></td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Prices checked on December 31, 2026. Prices may change or vary by location. Annual plans are billed once a year.</p>
+    <p>Compare the billing period you would actually choose. It is also worth considering whether you prefer one app that covers several types of tracking or separate apps for specific tasks.</p>
+
+    <h2>What is the difference between swithAI and swithAI Plus?</h2>
+    <p>The $2.99 plan includes logging for workouts, runs with GPS on iPhone, meals, and macros; water, sleep, mood, stretching, and mobility; Apple Health and Health Connect; streaks, history, and personal records; a planner one week ahead; and a one-week meal planner with a grocery list.</p>
+    <p>swithAI Plus includes everything in swithAI, extends the planner up to 52 weeks, adds generated training plans and a workout recommender, and plans meals up to four weeks ahead. See <a href="/#pricing">pricing and plan details</a>.</p>
+    <p>Subscriptions renew automatically until you cancel. Cancel in your App Store or Google Play settings at least 24 hours before the trial or current period ends to avoid the next charge.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+    <details>
+      <summary>Can I import both nutrition and workouts into swithAI?</summary>
+      <p>Yes. From MyFitnessPal, swithAI imports nutrition totals per meal, not individual foods. swithAI imports workouts from Hevy, Strong, and Fitbod.</p>
+    </details>
+    <details>
+      <summary>Is importing included in both swithAI plans?</summary>
+      <p>Yes. Importing works on both swithAI and swithAI Plus, including during the 7-day free trial. New users must start the trial first, because the "Explore the app first" mode cannot save data.</p>
+    </details>
+    <details>
+      <summary>Can I import from Strava or other fitness apps?</summary>
+      <p>swithAI imports files from MyFitnessPal, Hevy, Strong, and Fitbod, and from swithAI's own CSV template. It cannot import Strava history and does not connect directly to Strava.</p>
+    </details>
+    <details>
+      <summary>What should I do if something is missing after I import?</summary>
+      <p>The Training page lists only the latest 20 workouts. Older workouts are saved but are not listed there. If other data seems to be missing, email <a href="mailto:support@getswith.com">support@getswith.com</a> with a description of the problem, your device, and a screenshot if that helps. Please do not send passwords.</p>
+    </details>
+    <details>
+      <summary>Do I need to cancel my previous subscription separately?</summary>
+      <p>Check your previous app or app store account and cancel any subscription you no longer want there. Before you cancel or delete your old account, confirm that your history appears in swithAI.</p>
+    </details>
+    <details>
+      <summary>Which phones does swithAI work on?</summary>
+      <p>swithAI is available on iPhone from the App Store and on Android from Google Play. The iPhone app also comes with an Apple Watch app, which requires watchOS 10 or later.</p>
+    </details>
+    </div>
+
+    <h2>Ready to try swithAI?</h2>
+    <p>Start with a 7-day free trial on iPhone or Android. You can import your data during the trial.</p>
+    <p><a href="https://apps.apple.com/us/app/swithai/id6783848103">Download swithAI for iPhone</a> or <a href="https://play.google.com/store/apps/details?id=com.wellnesschampion.app" target="_blank" rel="noopener">download swithAI for Android</a>.</p>
+    <p>Read more about <a href="/all-in-one.html">tracking everything in one app instead of separate fitness apps</a>. swithAI was built by Jason Abbamonte, a solo developer.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <nav aria-label="Footer">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/support.html">Support</a>
+        <a href="/#contact">Contact</a>
+        <a href="/delete-account.html">Delete Account</a>
+        <a href="/switch.html">Switch to swithAI</a>
+        <a href="/all-in-one.html">One app vs. separate apps</a>
+      </nav>
+      <a href="mailto:support@getswith.com">support@getswith.com</a>
+    </div>
+    <p class="copy">© 2026 Jason Abbamonte LLC d/b/a swithAI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -19,6 +19,11 @@ swithAI is built and published by Jason Abbamonte LLC.
 - Goal: set a goal and follow a plan across the four pillars
 - Supporting the pillars: Goal (a goal with a target date and a plan across the four pillars), Progress (weekly trends across the four pillars) and Health Sync (reads Apple Health and Health Connect, never writes back)
 
+## Guides
+
+- [Switch to swithAI](https://getswith.com/switch.html): import MyFitnessPal nutrition totals and workouts from Hevy, Strong, or Fitbod
+- [One app vs. separate fitness apps](https://getswith.com/all-in-one.html): track workouts, nutrition, and cardio in one app, with prices compared
+
 ## Company and support
 
 - Website: https://getswith.com
